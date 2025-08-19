@@ -1,0 +1,40 @@
+# Use root/example as user/password credentials
+
+services:
+  db:
+    image: mysql:8.3.0
+    command: mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: Nancy1204
+      MYSQL_LOWER_CASE_TABLE_NAMES: 0
+    ports:
+      - '3306:3306'
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+    restart: always
+    # (this is just an example, not intended to be a production configuration)
+  redis:
+    image: redis:7.4
+    ports:
+      - '6379:6379'
+    volumes:
+      - ./data/redis:/data
+  rabbitmq:
+    image: rabbitmq:4.0-management
+    ports:
+      - '5672:5672'
+      - '15672:15672'
+    volumes:
+      - ./data/rabbitmq:/var/lib/rabbitmq # 持久化数据
+    environment:
+      RABBITMQ_DEFAULT_USER: xingyuagu2
+      RABBITMQ_DEFAULT_PASS: Yangli0724
+  meilisearch:
+    image: getmeili/meilisearch:v1.13
+    environment:
+      - MEILI_ENV=development
+      - MEILI_MASTER_KEY=RbGNErQ1B_73u7lQMixQOB3ttGx5pm2xs5XVGQQQvlM
+    ports:
+      - '7700:7700'
+    volumes:
+      - ./data/meili_data:/meili_data
