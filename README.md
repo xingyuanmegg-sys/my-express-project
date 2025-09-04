@@ -100,7 +100,7 @@ npx sequelize-cli db:seed:all
 npm start
 ```
 
-访问地址：[http://localhost:3000](http://localhost:3000)，详情请看接口文档。
+访问地址：[http://localhost:3000](http://localhost:3000)，
 
 ## 初始管理员账号
 
